@@ -422,8 +422,17 @@
 
         <!-- STREAMING_CHUNK:Rendering Event Cards Grid... -->
         <!-- 活動開催カレンダー (自前描画コンポーネント) -->
-        <section id="calendar-section" class="space-y-4">
+        <section id="calendar-section" class="space-y-4" hidden>
             <div id="calendar-app"></div>
+        </section>
+
+        <section id="group-photos" class="space-y-4" hidden>
+            <div>
+                <h3 class="text-xl font-bold text-slate-900">📷 クラブの活動写真</h3>
+                <p class="text-sm text-slate-600 mt-1">クラブで共有している写真をご覧いただけます。</p>
+            </div>
+            <p id="group-photos-status" class="text-sm text-slate-500" role="status" aria-live="polite">写真を読み込み中...</p>
+            <div id="group-photos-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
         </section>
 
 <section id="events" class="space-y-4">
@@ -706,8 +715,6 @@
     </footer>
 
     <script>
-        }
-
         function openImageModal(src, caption) {
             const modal = document.getElementById('imageModal');
             const img = document.getElementById('modalImage');
@@ -746,6 +753,61 @@
                 if (typeof closeContactModal === 'function') closeContactModal();
             }
         });
+
+        (async function loadGroupPhotos() {
+            const apiBase = 'https://fujimirv.jptungri.shop';
+            const groupId = 38;
+            const status = document.getElementById('group-photos-status');
+            const grid = document.getElementById('group-photos-grid');
+
+            try {
+                const response = await fetch(`${apiBase}/api/group-activities/${groupId}/images`);
+                if (!response.ok) {
+                    throw new Error(`写真一覧の取得に失敗しました (HTTP ${response.status})`);
+                }
+
+                const images = await response.json();
+                if (!Array.isArray(images)) {
+                    throw new Error('写真一覧 API の応答形式が正しくありません');
+                }
+
+                const validImages = images.filter(image =>
+                    image && Number.isInteger(Number(image.id)) && typeof image.url === 'string'
+                );
+
+                if (validImages.length === 0) {
+                    return;
+                }
+
+                validImages.forEach(image => {
+                    const imageUrl = new URL(image.url, apiBase).href;
+                    const caption = image.originalName || 'クラブの活動写真';
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'relative overflow-hidden rounded-xl h-56 bg-slate-100 group cursor-pointer text-left';
+                    card.setAttribute('aria-label', `${caption}を拡大して表示`);
+
+                    const img = document.createElement('img');
+                    img.src = imageUrl;
+                    img.alt = caption;
+                    img.loading = 'lazy';
+                    img.className = 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300';
+
+                    const overlay = document.createElement('span');
+                    overlay.className = 'absolute inset-0 bg-slate-900/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center';
+                    overlay.innerHTML = '<span class="bg-slate-900/75 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-lg shadow-md">🔍 クリックして拡大</span>';
+
+                    card.append(img, overlay);
+                    card.addEventListener('click', () => openImageModal(imageUrl, caption));
+                    grid.appendChild(card);
+                });
+
+                status.textContent = '';
+                document.getElementById('group-photos').hidden = false;
+            } catch (error) {
+                console.error('クラブ活動写真の読み込みに失敗しました:', error);
+            }
+        })();
     </script>
     <script>window.CALENDAR_LANG = 'ja';</script>
     <script src="calendar.js"></script>

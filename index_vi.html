@@ -264,7 +264,7 @@
         </section>
 
         <!-- 活動開催カレンダー (自前描画コンポーネント) -->
-        <section id="calendar-section" class="space-y-4">
+        <section id="calendar-section" class="space-y-4" hidden>
             <div id="calendar-app"></div>
         </section>
 
@@ -463,8 +463,6 @@
     </footer>
 
     <script>
-        }
-
         function openImageModal(src, caption) {
             const modal = document.getElementById('imageModal');
             const img = document.getElementById('modalImage');

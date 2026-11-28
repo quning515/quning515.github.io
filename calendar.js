@@ -156,6 +156,11 @@
     let calendarDaysData = []; // calendar array from API
     let dailySlotsData = {};   // { 'YYYY-MM-DD': [ ...slots ] }
 
+    function setCalendarSectionVisible(visible) {
+        const section = document.getElementById('calendar-section');
+        if (section) section.hidden = !visible;
+    }
+
     function padZero(n) {
         return n < 10 ? '0' + n : '' + n;
     }
@@ -348,6 +353,7 @@
     // 主数据加载流程：优先调用新 API，失败时调用备选接口自算
     async function loadCalendar() {
         _autoAdvanceCount = 0;  // 每次手动切换月份时重置
+        setCalendarSectionVisible(false);
         renderLoading();
         const yearMonthStr = formatYearMonth(currentYear, currentMonth);
 
@@ -526,6 +532,8 @@
     function processCalendarData(data) {
         calendarDaysData = data.calendar || [];
         dailySlotsData = data.dailySlots || {};
+        const hasActivities = calendarDaysData.some(day => day.available) ||
+            Object.values(dailySlotsData).some(slots => Array.isArray(slots) && slots.length > 0);
 
         renderGrid();
 
@@ -562,6 +570,7 @@
         } else {
             clearSlotsView();
         }
+        setCalendarSectionVisible(hasActivities);
     }
 
     // 生成网格
