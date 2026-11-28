@@ -1,4 +1,4 @@
-# robots.txt for ふじみ野初心会総合スポーツクラブ
+# robots.txt for ふじみ野総合スポーツクラブ
 # https://fujimirv.jptungri.shop/
 
 User-agent: *
