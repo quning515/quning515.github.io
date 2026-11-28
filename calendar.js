@@ -794,14 +794,22 @@
         loadCalendar();
     };
 
+    function startCalendarAfterNotice() {
+        if (window.groupNoticeReady) {
+            window.groupNoticeReady.then(loadCalendar, loadCalendar);
+        } else {
+            loadCalendar();
+        }
+    }
+
     // DOM 加载完成启动
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => {
             initDOM();
-            loadCalendar();
+            startCalendarAfterNotice();
         });
     } else {
         initDOM();
-        loadCalendar();
+        startCalendarAfterNotice();
     }
 })();

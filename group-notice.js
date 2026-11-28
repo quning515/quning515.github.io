@@ -8,7 +8,20 @@
         zh: '公告',
         'zh-tw': '公告'
     };
-
+    const DETAIL_LABELS = {
+        ja: 'お知らせの詳細',
+        en: 'Notice details',
+        vi: 'Chi tiết thông báo',
+        zh: '公告详情',
+        'zh-tw': '公告詳情'
+    };
+    const CLOSE_LABELS = {
+        ja: '閉じる',
+        en: 'Close',
+        vi: 'Đóng',
+        zh: '关闭',
+        'zh-tw': '關閉'
+    };
     function getNoticeText(payload) {
         if (typeof payload === 'string') return payload.trim();
         if (!payload || typeof payload !== 'object') return '';
@@ -48,6 +61,8 @@
         const language = document.documentElement.lang.toLowerCase();
         const labelKey = language === 'zh-hans' || language === 'zh-cn' ? 'zh' : language;
         const label = LABELS[labelKey] || LABELS.ja;
+        const detailLabel = DETAIL_LABELS[labelKey] || DETAIL_LABELS.ja;
+        const closeLabel = CLOSE_LABELS[labelKey] || CLOSE_LABELS.ja;
         const style = document.createElement('style');
         style.textContent = `
             @keyframes group-notice-scroll {
@@ -62,6 +77,10 @@
             #group-notice:hover .group-notice-track,
             #group-notice:focus-within .group-notice-track {
                 animation-play-state: paused;
+            }
+            #group-notice-dialog::backdrop {
+                background: rgb(2 6 23 / 70%);
+                backdrop-filter: blur(4px);
             }
             @media (prefers-reduced-motion: reduce) {
                 .group-notice-track {
@@ -80,6 +99,12 @@
         section.className = 'bg-amber-300 text-amber-950 border-b-2 border-amber-500 shadow-md';
         section.setAttribute('role', 'region');
         section.setAttribute('aria-label', label);
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'w-full text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-amber-950';
+        button.setAttribute('aria-haspopup', 'dialog');
+        button.setAttribute('aria-label', `${label}: ${detailLabel}`);
 
         const row = document.createElement('div');
         row.className = 'max-w-6xl mx-auto px-4 py-3 flex items-center gap-3';
@@ -108,8 +133,54 @@
 
         viewport.append(accessibleText, track);
         row.append(badge, viewport);
-        section.appendChild(row);
+        button.appendChild(row);
+        section.appendChild(button);
         header.insertAdjacentElement('afterend', section);
+
+        const dialog = document.createElement('dialog');
+        dialog.id = 'group-notice-dialog';
+        dialog.className = 'w-[calc(100%-2rem)] max-w-2xl rounded-2xl p-0 shadow-2xl';
+        dialog.setAttribute('aria-labelledby', 'group-notice-dialog-title');
+
+        const dialogContent = document.createElement('div');
+        dialogContent.className = 'p-6 sm:p-8';
+
+        const dialogHeader = document.createElement('div');
+        dialogHeader.className = 'mb-5 flex items-center justify-between gap-4';
+
+        const dialogTitle = document.createElement('h2');
+        dialogTitle.id = 'group-notice-dialog-title';
+        dialogTitle.className = 'text-lg font-bold text-slate-900';
+        dialogTitle.textContent = `📢 ${detailLabel}`;
+
+        const closeButton = document.createElement('button');
+        closeButton.type = 'button';
+        closeButton.className = 'rounded-full bg-slate-100 px-3 py-2 text-sm font-bold text-slate-700 hover:bg-slate-200';
+        closeButton.textContent = closeLabel;
+        closeButton.addEventListener('click', () => dialog.close());
+
+        const detailText = document.createElement('p');
+        detailText.className = 'whitespace-pre-wrap break-words text-sm leading-7 text-slate-700';
+        detailText.textContent = text;
+
+        dialogHeader.append(dialogTitle, closeButton);
+        dialogContent.append(dialogHeader, detailText);
+        dialog.appendChild(dialogContent);
+        dialog.addEventListener('click', event => {
+            if (event.target === dialog) dialog.close();
+        });
+        dialog.addEventListener('cancel', event => {
+            event.preventDefault();
+            dialog.close();
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && dialog.open) {
+                event.preventDefault();
+                dialog.close();
+            }
+        });
+        document.body.appendChild(dialog);
+        button.addEventListener('click', () => dialog.showModal());
     }
 
     async function loadNotice() {
@@ -135,9 +206,5 @@
         }
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', loadNotice, { once: true });
-    } else {
-        loadNotice();
-    }
+    window.groupNoticeReady = loadNotice();
 })();

@@ -714,6 +714,7 @@
         <p>&copy; 2026 ふじみ野初心会総合スポーツクラブ. All rights reserved.</p>
     </footer>
 
+    <script src="group-notice.js"></script>
     <script>
         function openImageModal(src, caption) {
             const modal = document.getElementById('imageModal');
@@ -761,6 +762,7 @@
             const grid = document.getElementById('group-photos-grid');
 
             try {
+                if (window.groupNoticeReady) await window.groupNoticeReady;
                 const response = await fetch(`${apiBase}/api/group-activities/${groupId}/images`);
                 if (!response.ok) {
                     throw new Error(`写真一覧の取得に失敗しました (HTTP ${response.status})`);
@@ -811,7 +813,6 @@
     </script>
     <script>window.CALENDAR_LANG = 'ja';</script>
     <script src="calendar.js"></script>
-    <script src="group-notice.js"></script>
 </body>
 
 </html>
