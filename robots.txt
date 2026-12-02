@@ -1,8 +1,40 @@
-# robots.txt for ふじみ野総合スポーツクラブ
-# https://fujimirv.jptungri.shop/
+# robots.txt for ふじみ野初心会総合スポーツクラブ
+# https://fujimino.space/
 
 User-agent: *
 Allow: /
 
-# Sitemap location
-Sitemap: https://fujimirv.jptungri.shop/sitemap.xml
+# Major Search & AI Crawlers (Explicitly Allowed for SEO & GEO)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Sitemap & AI Summary Location
+Sitemap: https://fujimino.space/sitemap.xml
+# LLMs.txt: https://fujimino.space/llms.txt
