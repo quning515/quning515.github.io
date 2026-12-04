@@ -7,6 +7,9 @@
     const API_BASE = 'https://fujimirv.jptungri.shop';
     const ACTIVITY_ID = 38;
     let _autoAdvanceCount = 0;  // 自动跳月计数器（防无限循环）
+    let _resolveCalendarReady;
+    window.calendarReady = new Promise(resolve => { _resolveCalendarReady = resolve; });
+    function markCalendarReady() { if (_resolveCalendarReady) { _resolveCalendarReady(); _resolveCalendarReady = null; } }
 
     // 多语言字典
     const I18N = {
@@ -323,6 +326,7 @@
         // All APIs failed
         _autoAdvanceCount = 0;
         clearSlotsView();
+        markCalendarReady();
     }
 
     function goToToday() {
@@ -392,6 +396,7 @@
             console.error('[Calendar] Both endpoints failed:', fbErr);
         }
 
+        markCalendarReady();
         // 失败展示重试按钮
         const grid = document.getElementById('cal-grid');
         if (grid) {
@@ -570,6 +575,7 @@
         } else {
             clearSlotsView();
         }
+        markCalendarReady();
         setCalendarSectionVisible(hasActivities);
     }
 

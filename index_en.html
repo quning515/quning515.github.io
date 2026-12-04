@@ -120,10 +120,81 @@
             font-weight: 700;
         }
             html { scroll-behavior: smooth; }
+
+        /* Initial Page Loader Animation */
+        #page-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4c1d95 100%);
+            color: #ffffff;
+            transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.45s ease;
+        }
+        #page-loader.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loader-ring {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.16);
+            border-top-color: #34d399;
+            animation: loader-spin 0.85s linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 24px rgba(52, 211, 153, 0.25);
+        }
+        .loader-bar-track {
+            width: 180px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 9999px;
+            overflow: hidden;
+            margin-top: 16px;
+        }
+        .loader-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #34d399, #818cf8);
+            border-radius: 9999px;
+            animation: loader-progress 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes loader-spin {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes loader-progress {
+            0% { width: 0%; }
+            60% { width: 78%; }
+            100% { width: 100%; }
+        }
     </style>
 </head>
 
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Initial Page Loader (approx. 1s smooth transition for API data) -->
+    <div id="page-loader" aria-hidden="true">
+        <div style="position:relative; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+            <div class="loader-ring"></div>
+            <span style="position:absolute; font-size:24px;">🏅</span>
+        </div>
+        <div style="font-size:15px; font-weight:700; letter-spacing:0.03em; text-align:center; padding:0 16px;">
+            Fujimino Shoshinkai Sports Club
+        </div>
+        <div style="font-size:12px; color:#c7d2fe; margin-top:6px; text-align:center; padding:0 16px;">
+            Loading latest schedule &amp; availability...
+        </div>
+        <div class="loader-bar-track">
+            <div class="loader-bar-fill"></div>
+        </div>
+    </div>
 
     <header class="bg-indigo-900 text-white shadow-lg sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
@@ -514,6 +585,30 @@
     </script>
     <script>window.CALENDAR_LANG = 'en';</script>
     <script src="calendar.js"></script>
+    <script>
+        (function initPageLoader() {
+            const loader = document.getElementById('page-loader');
+            if (!loader) return;
+
+            const minDelay = new Promise(resolve => setTimeout(resolve, 1000));
+            const maxWait = new Promise(resolve => setTimeout(resolve, 2500));
+
+            const apiTasks = [];
+            if (window.groupNoticeReady) apiTasks.push(Promise.resolve(window.groupNoticeReady).catch(() => {}));
+            if (window.calendarReady) apiTasks.push(Promise.resolve(window.calendarReady).catch(() => {}));
+
+            const apisDone = apiTasks.length > 0
+                ? Promise.race([Promise.all(apiTasks), maxWait])
+                : Promise.resolve();
+
+            Promise.all([minDelay, apisDone]).then(() => {
+                loader.classList.add('is-hidden');
+                setTimeout(() => {
+                    if (loader.parentNode) loader.style.display = 'none';
+                }, 480);
+            });
+        })();
+    </script>
 </body>
 
 </html>
