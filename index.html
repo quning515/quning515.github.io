@@ -8,9 +8,8 @@
 
     <!-- SEO Meta Tags -->
     <meta name="description"
-    content="埼玉県ふじみ野市で活動する総合スポーツクラブ。1つのクラブで「ふじみ野バドミントン（1回100円）」「ふじみ野テニス（1回200円）」「ふじみ野卓球（1回100円）」の3競技を週末に開催！初心者・外国籍の方大歓迎。入会金・月会費なし。">
-    <meta name="keywords"
-    content="ふじみ野バドミントン, ふじみ野テニス, ふじみ野卓球, ふじみ野 総合スポーツクラブ, ふじみ野市 バドミントン, ふじみ野市 テニス, ふじみ野市 卓球, 初心者 スポーツ, 埼玉県 バドミントン, 外国籍
+        content="埼玉県ふじみ野市で活動する総合スポーツクラブ。1つのクラブで「ふじみ野バドミントン（1回100円）」「ふじみ野テニス（1回200円）」「ふじみ野卓球（1回100円）」の3競技を週末に開催！初心者・外国籍の方大歓迎。入会金・月会費なし。">
+    <meta name="keywords" content="ふじみ野バドミントン, ふじみ野テニス, ふじみ野卓球, ふじみ野 総合スポーツクラブ, ふじみ野市 バドミントン, ふじみ野市 テニス, ふじみ野市 卓球, 初心者 スポーツ, 埼玉県 バドミントン, 外国籍
     スポーツクラブ, 週末 スポーツ, ふじみ野 バドミントンサークル, 大井小学校 バドミントン, ふじみ野 テニスサークル, ふじみ野 卓球サークル, 格安 スポーツ ふじみ野">
     <meta name="robots" content="index, follow">
     <meta name="author" content="ふじみ野総合スポーツクラブ">
@@ -350,11 +349,13 @@
             color: #ffffff;
             transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.45s ease;
         }
+
         #page-loader.is-hidden {
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
         }
+
         .loader-ring {
             width: 56px;
             height: 56px;
@@ -367,6 +368,7 @@
             justify-content: center;
             box-shadow: 0 0 24px rgba(52, 211, 153, 0.25);
         }
+
         .loader-bar-track {
             width: 180px;
             height: 4px;
@@ -375,6 +377,7 @@
             overflow: hidden;
             margin-top: 16px;
         }
+
         .loader-bar-fill {
             height: 100%;
             width: 0%;
@@ -382,13 +385,25 @@
             border-radius: 9999px;
             animation: loader-progress 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
+
         @keyframes loader-spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
+
         @keyframes loader-progress {
-            0% { width: 0%; }
-            60% { width: 78%; }
-            100% { width: 100%; }
+            0% {
+                width: 0%;
+            }
+
+            60% {
+                width: 78%;
+            }
+
+            100% {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -534,46 +549,123 @@
 
         <!-- 競技別クイック比較表（SEO & AI検索エンジン対応サマリー） -->
         <section id="sports-summary"
-            class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100 space-y-3">
+            class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-100 space-y-4">
             <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
                 <span>📋</span> ふじみ野総合スポーツクラブ 競技別まとめ表
             </h3>
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                    <thead>
-                        <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                            <th class="py-2.5 px-3 font-bold whitespace-nowrap">競技名</th>
-                            <th class="py-2.5 px-3 font-bold whitespace-nowrap">開催日時</th>
-                            <th class="py-2.5 px-3 font-bold">主な会場（ふじみ野市内）</th>
-                            <th class="py-2.5 px-3 font-bold whitespace-nowrap">参加費</th>
-                            <th class="py-2.5 px-3 font-bold">対象・必須事項</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 text-slate-600">
-                        <tr class="hover:bg-indigo-50/30 transition">
-                            <td class="py-2.5 px-3 font-bold text-indigo-900 whitespace-nowrap">🏸 バドミントン</td>
-                            <td class="py-2.5 px-3 whitespace-nowrap">毎週土曜 18:00〜20:00</td>
-                            <td class="py-2.5 px-3">大井小学校体育館（メイン）・総合体育館・上野台体育館等</td>
-                            <td class="py-2.5 px-3 font-bold text-emerald-700 whitespace-nowrap">1回 100円</td>
-                            <td class="py-2.5 px-3">高校生以上・初心者歓迎・<strong>室内用運動靴必須</strong></td>
-                        </tr>
-                        <tr class="hover:bg-emerald-50/30 transition">
-                            <td class="py-2.5 px-3 font-bold text-emerald-900 whitespace-nowrap">🎾 テニス</td>
-                            <td class="py-2.5 px-3 whitespace-nowrap">週末（土日）随時調整</td>
-                            <td class="py-2.5 px-3">スポーツセンターテニスコート・ふじみ野市運動公園</td>
-                            <td class="py-2.5 px-3 font-bold text-emerald-700 whitespace-nowrap">1回 200円</td>
-                            <td class="py-2.5 px-3">初心者限定・要事前メール連絡</td>
-                        </tr>
-                        <tr class="hover:bg-amber-50/30 transition">
-                            <td class="py-2.5 px-3 font-bold text-amber-900 whitespace-nowrap">🏓 卓球</td>
-                            <td class="py-2.5 px-3 whitespace-nowrap">週末（土日）不定期</td>
-                            <td class="py-2.5 px-3">第2運動公園・駒林体育館・上野台体育館・総合体育館</td>
-                            <td class="py-2.5 px-3 font-bold text-emerald-700 whitespace-nowrap">1回 100円</td>
-                            <td class="py-2.5 px-3">初心者歓迎・<strong>室内用運動靴必須</strong></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+
+                    <!-- スマホ向けカードレイアウト（横スクロール不要） -->
+                    <div class="grid grid-cols-1 gap-3 md:hidden">
+                        <!-- バドミントン -->
+                        <div class="rounded-xl border border-indigo-100 bg-indigo-50/40 p-3.5 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-bold text-indigo-900 text-sm">🏸 バドミントン</span>
+                                <span
+                                    class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full">1回
+                                    100円</span>
+                            </div>
+                            <dl class="space-y-1 text-xs text-slate-700">
+                                <div class="flex gap-2">
+                                    <dt class="text-slate-500 shrink-0 w-14">日時:</dt>
+                                    <dd class="font-semibold">毎週土曜 18:00〜20:00</dd>
+                                </div>
+                                <div class="flex gap-2">
+                                    <dt class="text-slate-500 shrink-0 w-14">会場:</dt>
+                                    <dd>大井小学校体育館（メイン）・総合体育館・上野台体育館等</dd>
+                                </div>
+                                <div class="flex gap-2">
+                                    <dt class="text-slate-500 shrink-0 w-14">条件:</dt>
+                                    <dd>高校生以上・初心者歓迎・<strong>室内用運動靴必須</strong></dd>
+                                </div>
+                            </dl>
+                        </div>
+
+                        <!-- テニス -->
+                        <div class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-bold text-emerald-900 text-sm">🎾 テニス</span>
+                                <span
+                                    class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full">1回
+                                    200円</span>
+                            </div>
+                            <dl class="space-y-1 text-xs text-slate-700">
+                                <div class="flex gap-2">
+                                    <dt class="text-slate-500 shrink-0 w-14">日時:</dt>
+                                    <dd class="font-semibold">週末（土日）随時調整</dd>
+                                </div>
+                                <div class="flex gap-2">
+                                    <dt class="text-slate-500 shrink-0 w-14">会場:</dt>
+                                    <dd>スポーツセンターテニスコート・ふじみ野市運動公園</dd>
+                                </div>
+                                <div class="flex gap-2">
+                                    <dt class="text-slate-500 shrink-0 w-14">条件:</dt>
+                                    <dd>初心者限定・要事前メール連絡</dd>
+                                </div>
+                            </dl>
+                        </div>
+
+                        <!-- 卓球 -->
+                        <div class="rounded-xl border border-amber-100 bg-amber-50/40 p-3.5 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-bold text-amber-900 text-sm">🏓 卓球</span>
+                                <span
+                                    class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full">1回
+                                    100円</span>
+                            </div>
+                            <dl class="space-y-1 text-xs text-slate-700">
+                                <div class="flex gap-2">
+                                    <dt class="text-slate-500 shrink-0 w-14">日時:</dt>
+                                    <dd class="font-semibold">週末（土日）不定期</dd>
+                                </div>
+                                <div class="flex gap-2">
+                                    <dt class="text-slate-500 shrink-0 w-14">会場:</dt>
+                                    <dd>第2運動公園・駒林体育館・上野台体育館・総合体育館</dd>
+                                </div>
+                                <div class="flex gap-2">
+                                    <dt class="text-slate-500 shrink-0 w-14">条件:</dt>
+                                    <dd>初心者歓迎・<strong>室内用運動靴必須</strong></dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <!-- PC・タブレット向けテーブルレイアウト -->
+                    <div class="hidden md:block overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                                    <th class="py-2.5 px-3 font-bold whitespace-nowrap">競技名</th>
+                                    <th class="py-2.5 px-3 font-bold whitespace-nowrap">開催日時</th>
+                                    <th class="py-2.5 px-3 font-bold">主な会場（ふじみ野市内）</th>
+                                    <th class="py-2.5 px-3 font-bold whitespace-nowrap">参加費</th>
+                                    <th class="py-2.5 px-3 font-bold">対象・必須事項</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-600">
+                                <tr class="hover:bg-indigo-50/30 transition">
+                                    <td class="py-2.5 px-3 font-bold text-indigo-900 whitespace-nowrap">🏸 バドミントン</td>
+                                    <td class="py-2.5 px-3 whitespace-nowrap">毎週土曜 18:00〜20:00</td>
+                                    <td class="py-2.5 px-3">大井小学校体育館（メイン）・総合体育館・上野台体育館等</td>
+                                    <td class="py-2.5 px-3 font-bold text-emerald-700 whitespace-nowrap">1回 100円</td>
+                                    <td class="py-2.5 px-3">高校生以上・初心者歓迎・<strong>室内用運動靴必須</strong></td>
+                                </tr>
+                                <tr class="hover:bg-emerald-50/30 transition">
+                                    <td class="py-2.5 px-3 font-bold text-emerald-900 whitespace-nowrap">🎾 テニス</td>
+                                    <td class="py-2.5 px-3 whitespace-nowrap">週末（土日）随時調整</td>
+                                    <td class="py-2.5 px-3">スポーツセンターテニスコート・ふじみ野市運動公園</td>
+                                    <td class="py-2.5 px-3 font-bold text-emerald-700 whitespace-nowrap">1回 200円</td>
+                                    <td class="py-2.5 px-3">初心者限定・要事前メール連絡</td>
+                                </tr>
+                                <tr class="hover:bg-amber-50/30 transition">
+                                    <td class="py-2.5 px-3 font-bold text-amber-900 whitespace-nowrap">🏓 卓球</td>
+                                    <td class="py-2.5 px-3 whitespace-nowrap">週末（土日）不定期</td>
+                                    <td class="py-2.5 px-3">第2運動公園・駒林体育館・上野台体育館・総合体育館</td>
+                                    <td class="py-2.5 px-3 font-bold text-emerald-700 whitespace-nowrap">1回 100円</td>
+                                    <td class="py-2.5 px-3">初心者歓迎・<strong>室内用運動靴必須</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
         </section>
 
         <!-- 注意事項 / Important Notice -->
@@ -1056,8 +1148,8 @@
             const maxWait = new Promise(resolve => setTimeout(resolve, 2500));
 
             const apiTasks = [];
-            if (window.groupNoticeReady) apiTasks.push(Promise.resolve(window.groupNoticeReady).catch(() => {}));
-            if (window.calendarReady) apiTasks.push(Promise.resolve(window.calendarReady).catch(() => {}));
+            if (window.groupNoticeReady) apiTasks.push(Promise.resolve(window.groupNoticeReady).catch(() => { }));
+            if (window.calendarReady) apiTasks.push(Promise.resolve(window.calendarReady).catch(() => { }));
 
             const apisDone = apiTasks.length > 0
                 ? Promise.race([Promise.all(apiTasks), maxWait])
