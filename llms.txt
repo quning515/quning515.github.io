@@ -46,3 +46,6 @@
 - [简体中文页面 (Simplified Chinese)](https://fujimino.space/index_zh.html)
 - [繁體中文頁面 (Traditional Chinese)](https://fujimino.space/index_zh-tw.html)
 - [Trang tiếng Việt (Vietnamese)](https://fujimino.space/index_vi.html)
+
+## 関連・外部バドミントンクラブ（Partner Clubs）
+- [みんなのいえ バドミントンクラブ](https://minnanoie.fujimino.space/) — ふじみ野市周辺の外部バドミントンクラブ・関連コミュニティ
