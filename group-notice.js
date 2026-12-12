@@ -96,7 +96,7 @@
 
         const section = document.createElement('section');
         section.id = 'group-notice';
-        section.className = 'bg-amber-300 text-amber-950 border-b-2 border-amber-500 shadow-md';
+        section.className = 'relative flex items-center bg-amber-300 text-amber-950 border-b-2 border-amber-500 shadow-md';
         section.setAttribute('role', 'region');
         section.setAttribute('aria-label', label);
 
@@ -134,8 +134,17 @@
         viewport.append(accessibleText, track);
         row.append(badge, viewport);
         button.appendChild(row);
-        section.appendChild(button);
-        header.insertAdjacentElement('afterend', section);
+        button.className = 'min-w-0 flex-1 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-amber-950';
+
+        const dismissButton = document.createElement('button');
+        dismissButton.type = 'button';
+        dismissButton.className = 'mr-2 shrink-0 grid h-8 w-8 place-items-center rounded-full text-xl font-black leading-none text-amber-950 hover:bg-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-950';
+        dismissButton.textContent = '×';
+        dismissButton.setAttribute('aria-label', `${closeLabel}: ${label}`);
+        dismissButton.addEventListener('click', () => section.remove());
+
+        section.append(button, dismissButton);
+        header.appendChild(section);
 
         const dialog = document.createElement('dialog');
         dialog.id = 'group-notice-dialog';
