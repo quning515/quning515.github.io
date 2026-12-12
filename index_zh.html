@@ -253,6 +253,11 @@
 
     <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8 space-y-10">
 
+        <!-- 活動開催カレンダー (自前描画コンポーネント) -->
+        <section id="calendar-section" class="space-y-4" hidden>
+            <div id="calendar-app"></div>
+        </section>
+
         <section id="about" class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 md:col-span-2 space-y-4">
                 <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
@@ -327,11 +332,6 @@
                     </p>
                 </div>
             </div>
-        </section>
-
-        <!-- 活動開催カレンダー (自前描画コンポーネント) -->
-        <section id="calendar-section" class="space-y-4" hidden>
-            <div id="calendar-app"></div>
         </section>
 
         <section id="events" class="space-y-4">

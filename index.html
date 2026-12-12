@@ -487,6 +487,11 @@
 
     <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8 space-y-10">
 
+        <!-- 活動開催カレンダー (自前描画コンポーネント) -->
+        <section id="calendar-section" class="space-y-4" hidden>
+            <div id="calendar-app"></div>
+        </section>
+
         <!-- About & Overview Grid -->
         <section id="about" class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 md:col-span-2 space-y-4">
@@ -687,10 +692,6 @@
         </section>
 
         <!-- STREAMING_CHUNK:Rendering Event Cards Grid... -->
-        <!-- 活動開催カレンダー (自前描画コンポーネント) -->
-        <section id="calendar-section" class="space-y-4" hidden>
-            <div id="calendar-app"></div>
-        </section>
 
         <section id="group-photos" class="space-y-4" hidden>
             <div>
@@ -699,6 +700,22 @@
             </div>
             <p id="group-photos-status" class="text-sm text-slate-500" role="status" aria-live="polite">写真を読み込み中...</p>
             <div id="group-photos-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+        </section>
+
+        <section id="group-events" class="space-y-4" hidden>
+            <div>
+                <h3 class="text-xl font-bold text-slate-900">🎉 クラブのイベント</h3>
+                <p id="group-events-name" class="text-sm text-slate-600 mt-1"></p>
+            </div>
+            <div id="group-events-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <section id="group-documents" class="space-y-4" hidden>
+            <div>
+                <h3 class="text-xl font-bold text-slate-900">📄 クラブの共有資料</h3>
+                <p class="text-sm text-slate-600 mt-1">共有されている資料をダウンロードできます。</p>
+            </div>
+            <div id="group-documents-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </section>
 
         <section id="events" class="space-y-4">
@@ -1157,6 +1174,164 @@
                 document.getElementById('group-photos').hidden = false;
             } catch (error) {
                 console.error('クラブ活動写真の読み込みに失敗しました:', error);
+            }
+        })();
+
+        (async function loadGroupEvents() {
+            const apiBase = 'https://fujimirv.jptungri.shop';
+            const groupId = 38;
+            const section = document.getElementById('group-events');
+            const list = document.getElementById('group-events-list');
+            const groupName = document.getElementById('group-events-name');
+
+            function getText(value) {
+                if (Array.isArray(value)) return value.map(getText).filter(Boolean).join('、');
+                return typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '';
+            }
+
+            function addDetail(card, label, value) {
+                const text = getText(value);
+                if (!text) return;
+
+                const detail = document.createElement('p');
+                detail.className = 'text-sm text-slate-600';
+                const heading = document.createElement('strong');
+                heading.className = 'text-slate-800';
+                heading.textContent = `${label}: `;
+                detail.append(heading, document.createTextNode(text));
+                card.appendChild(detail);
+            }
+
+            try {
+                const response = await fetch(`${apiBase}/api/public/group-activities/${groupId}/events`, {
+                    headers: { Accept: 'application/json' }
+                });
+                if (response.status === 404) return;
+                if (!response.ok) {
+                    throw new Error(`イベント一覧の取得に失敗しました (HTTP ${response.status})`);
+                }
+
+                const payload = await response.json();
+                const events = Array.isArray(payload) ? payload : payload && payload.events;
+                if (!Array.isArray(events)) {
+                    throw new Error('イベント API の応答形式が正しくありません');
+                }
+
+                const validEvents = events.filter(event => event && typeof event === 'object' && !Array.isArray(event));
+                if (validEvents.length === 0) return;
+
+                const responseGroupName = !Array.isArray(payload)
+                    ? getText(payload.groupName || (payload.group && payload.group.name))
+                    : '';
+                if (responseGroupName) {
+                    groupName.textContent = responseGroupName;
+                }
+
+                validEvents.forEach(event => {
+                    const card = document.createElement('article');
+                    card.className = 'bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-3';
+
+                    const title = document.createElement('h4');
+                    title.className = 'text-lg font-bold text-slate-900';
+                    title.textContent = getText(event.title || event.eventTitle) || 'イベント';
+                    card.appendChild(title);
+
+                    addDetail(card, '開催日', event.date || event.eventDate);
+                    addDetail(card, '時間', [event.startTime, event.endTime].filter(Boolean).join('～'));
+                    addDetail(card, '場所', event.location || event.venue);
+                    addDetail(card, '人物', event.person || event.people || event.personName);
+                    addDetail(card, '備考', event.note || event.remarks);
+
+                    const imageUrl = getText(event.imageUrl);
+                    if (imageUrl) {
+                        try {
+                            const resolvedImageUrl = new URL(imageUrl, apiBase);
+                            if (resolvedImageUrl.protocol === 'https:' || resolvedImageUrl.protocol === 'http:') {
+                                const imageButton = document.createElement('button');
+                                imageButton.type = 'button';
+                                imageButton.className = 'block h-56 w-full overflow-hidden rounded-xl bg-slate-100 cursor-pointer';
+                                imageButton.setAttribute('aria-label', 'イベントの写真を拡大して表示');
+
+                                const image = document.createElement('img');
+                                image.src = resolvedImageUrl.href;
+                                image.alt = getText(event.title || event.eventTitle) || 'イベントの写真';
+                                image.loading = 'lazy';
+                                image.className = 'h-full w-full object-contain';
+                                imageButton.appendChild(image);
+                                imageButton.addEventListener('click', () => openImageModal(image.src, image.alt));
+                                card.appendChild(imageButton);
+                            }
+                        } catch (error) {
+                            console.error('イベント画像 URL が正しくありません:', error);
+                        }
+                    }
+
+                    list.appendChild(card);
+                });
+
+                section.hidden = false;
+            } catch (error) {
+                console.error('クラブイベントの読み込みに失敗しました:', error);
+            }
+        })();
+
+        (async function loadGroupDocuments() {
+            const apiBase = 'https://fujimirv.jptungri.shop';
+            const groupId = 38;
+            const section = document.getElementById('group-documents');
+            const list = document.getElementById('group-documents-list');
+
+            function getText(value) {
+                return typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '';
+            }
+
+            try {
+                const response = await fetch(`${apiBase}/api/public/group-activities/${groupId}/documents`, {
+                    headers: { Accept: 'application/json' }
+                });
+                if (response.status === 404) return;
+                if (!response.ok) {
+                    throw new Error(`資料一覧の取得に失敗しました (HTTP ${response.status})`);
+                }
+
+                const payload = await response.json();
+                const documents = Array.isArray(payload) ? payload : payload && payload.documents;
+                if (!Array.isArray(documents)) {
+                    throw new Error('資料 API の応答形式が正しくありません');
+                }
+
+                const validDocuments = documents.filter(document => {
+                    if (!document || typeof document !== 'object' || Array.isArray(document)) return false;
+                    const id = getText(document.id !== undefined ? document.id : document.documentId);
+                    return Boolean(id);
+                });
+                if (validDocuments.length === 0) return;
+
+                validDocuments.forEach(file => {
+                    const id = getText(file.id !== undefined ? file.id : file.documentId);
+                    const fileName = getText(
+                        file.fileName || file.originalName || file.displayName || file.name || file.title
+                    ) || '共有資料';
+                    const item = document.createElement('article');
+                    item.className = 'flex items-center justify-between gap-4 rounded-xl border border-slate-100 bg-white p-4 shadow-sm';
+
+                    const name = document.createElement('p');
+                    name.className = 'min-w-0 break-words text-sm font-semibold text-slate-800';
+                    name.textContent = `📎 ${fileName}`;
+
+                    const download = document.createElement('a');
+                    download.href = `${apiBase}/api/public/group-activities/${groupId}/documents/${encodeURIComponent(id)}/file`;
+                    download.className = 'shrink-0 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-indigo-700';
+                    download.textContent = 'ダウンロード';
+                    download.setAttribute('aria-label', `${fileName}をダウンロード`);
+
+                    item.append(name, download);
+                    list.appendChild(item);
+                });
+
+                section.hidden = false;
+            } catch (error) {
+                console.error('クラブ共有資料の読み込みに失敗しました:', error);
             }
         })();
     </script>
