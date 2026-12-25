@@ -52,7 +52,7 @@
       "name": "Fujimino Shoshinkai All-Sports Club",
       "description": "A beginner-friendly sports club in Fujimino City, Saitama, offering weekend badminton, tennis, and table tennis. International members welcome.",
       "url": "https://fujimino.space/index_en.html",
-      "email": "info@fujimino.space",
+      "email": "info@fujimino.fyi",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Fujimino",
@@ -119,7 +119,10 @@
             color: #fff;
             font-weight: 700;
         }
-            html { scroll-behavior: smooth; }
+
+        html {
+            scroll-behavior: smooth;
+        }
 
         /* Initial Page Loader Animation */
         #page-loader {
@@ -134,11 +137,13 @@
             color: #ffffff;
             transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.45s ease;
         }
+
         #page-loader.is-hidden {
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
         }
+
         .loader-ring {
             width: 56px;
             height: 56px;
@@ -151,6 +156,7 @@
             justify-content: center;
             box-shadow: 0 0 24px rgba(52, 211, 153, 0.25);
         }
+
         .loader-bar-track {
             width: 180px;
             height: 4px;
@@ -159,6 +165,7 @@
             overflow: hidden;
             margin-top: 16px;
         }
+
         .loader-bar-fill {
             height: 100%;
             width: 0%;
@@ -166,13 +173,25 @@
             border-radius: 9999px;
             animation: loader-progress 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
+
         @keyframes loader-spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
+
         @keyframes loader-progress {
-            0% { width: 0%; }
-            60% { width: 78%; }
-            100% { width: 100%; }
+            0% {
+                width: 0%;
+            }
+
+            60% {
+                width: 78%;
+            }
+
+            100% {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -267,7 +286,8 @@
                     <div class="bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-100">
                         <div class="text-2xl mb-1">🏸</div>
                         <h4 class="font-bold text-indigo-900 text-sm">Badminton</h4>
-                        <p class="text-xs text-slate-600 mt-1">Saturday nights mainly at Oi Elementary! General Gym etc. also used, ¥100/session.</p>
+                        <p class="text-xs text-slate-600 mt-1">Saturday nights mainly at Oi Elementary! General Gym etc.
+                            also used, ¥100/session.</p>
                     </div>
                     <div class="bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-100">
                         <div class="text-2xl mb-1">🎾</div>
@@ -325,7 +345,8 @@
             <div class="flex items-start gap-4">
                 <span class="text-2xl">⚠️</span>
                 <div class="space-y-2">
-                    <h4 class="font-bold text-amber-900 text-base">Important: Indoor Shoes &amp; Age Requirement (Badminton &amp; Table Tennis)</h4>
+                    <h4 class="font-bold text-amber-900 text-base">Important: Indoor Shoes &amp; Age Requirement
+                        (Badminton &amp; Table Tennis)</h4>
                     <p class="text-sm text-amber-800 leading-relaxed font-medium">
                         Participants in badminton and table tennis must bring <strong>clean indoor athletic
                             shoes</strong>.
@@ -340,17 +361,22 @@
             </div>
         </section>
 
-<section id="events" class="space-y-4">
+        <section id="events" class="space-y-4">
             <h3 class="text-xl font-bold text-slate-900">📅 Activity Details & How to Join</h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
                 <!-- Badminton -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between">
                     <div>
-                        <div class="relative overflow-hidden rounded-xl mb-4 h-48 bg-slate-100 group cursor-pointer" onclick="openImageModal('pics/badminton.jpg', 'Badminton Venue (Oi Elementary School Gym)')">
-                            <img src="pics/badminton.jpg" alt="Badminton Venue (Oi Elementary School Gym)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
-                            <div class="absolute inset-0 bg-slate-900/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-                                <span class="bg-slate-900/75 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md">
+                        <div class="relative overflow-hidden rounded-xl mb-4 h-48 bg-slate-100 group cursor-pointer"
+                            onclick="openImageModal('pics/badminton.jpg', 'Badminton Venue (Oi Elementary School Gym)')">
+                            <img src="pics/badminton.jpg" alt="Badminton Venue (Oi Elementary School Gym)"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-slate-900/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                                <span
+                                    class="bg-slate-900/75 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md">
                                     🔍 Click to view full image
                                 </span>
                             </div>
@@ -358,19 +384,26 @@
                         <span
                             class="bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-1 rounded-xl border border-indigo-100 inline-block mb-3">🏸
                             Badminton</span>
-                        <h4 class="font-bold text-slate-900 text-base mb-2">Badminton Practice (Mainly Oi Elementary Saturday Evenings)</h4>
+                        <h4 class="font-bold text-slate-900 text-base mb-2">Badminton Practice (Mainly Oi Elementary
+                            Saturday Evenings)</h4>
                         <div class="space-y-1.5 text-xs text-slate-600 mb-4">
                             <p>📍 <strong>Main Venue:</strong> Fujimino City Oi Elementary School Gym (Saturdays)</p>
-                            <p>🏢 <strong>Other Venues:</strong> General Gym / Uenodai Gym / Komabayashi Gym / 2nd Sports Park (occasionally)</p>
+                            <p>🏢 <strong>Other Venues:</strong> General Gym / Uenodai Gym / Komabayashi Gym / 2nd
+                                Sports Park (occasionally)</p>
                             <p>📅 <strong>Time:</strong> Every Saturday 18:00–20:00 (Standard)</p>
                             <p>💰 <strong>Fee:</strong> ¥100 per session</p>
                             <p>👥 <strong>Features:</strong> Beginners welcome · Many international members</p>
                         </div>
                         <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl mb-4">
                             Weekly practice is basically held at <strong>Oi Elementary School Gymnasium</strong>!<br>
-                            Depending on reservations, sessions may also take place at the <strong>General Gymnasium, Uenodai Gymnasium, Komabayashi Gymnasium, or 2nd Sports Park</strong>. Enjoy basics and casual games in a friendly atmosphere. Prior email contact required.<br>
-                            <span class="text-amber-600 font-bold block mt-1">⚠️ Clean indoor athletic shoes required.</span>
-                            <span class="text-rose-600 font-bold block mt-1.5">※ Sessions and venues may change or be cancelled. First-time visitors must contact us in advance to confirm the date and venue.</span>
+                            Depending on reservations, sessions may also take place at the <strong>General Gymnasium,
+                                Uenodai Gymnasium, Komabayashi Gymnasium, or 2nd Sports Park</strong>. Enjoy basics and
+                            casual games in a friendly atmosphere. Prior email contact required.<br>
+                            <span class="text-amber-600 font-bold block mt-1">⚠️ Clean indoor athletic shoes
+                                required.</span>
+                            <span class="text-rose-600 font-bold block mt-1.5">※ Sessions and venues may change or be
+                                cancelled. First-time visitors must contact us in advance to confirm the date and
+                                venue.</span>
                         </p>
                     </div>
                     <button
@@ -383,10 +416,15 @@
                 <!-- Tennis -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between">
                     <div>
-                        <div class="relative overflow-hidden rounded-xl mb-4 h-48 bg-slate-100 group cursor-pointer" onclick="openImageModal('pics/tennis.jpg', 'Tennis Court (Sports Park)')">
-                            <img src="pics/tennis.jpg" alt="Tennis Court (Sports Park)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
-                            <div class="absolute inset-0 bg-slate-900/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-                                <span class="bg-slate-900/75 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md">
+                        <div class="relative overflow-hidden rounded-xl mb-4 h-48 bg-slate-100 group cursor-pointer"
+                            onclick="openImageModal('pics/tennis.jpg', 'Tennis Court (Sports Park)')">
+                            <img src="pics/tennis.jpg" alt="Tennis Court (Sports Park)"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-slate-900/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                                <span
+                                    class="bg-slate-900/75 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md">
                                     🔍 Click to view full image
                                 </span>
                             </div>
@@ -418,10 +456,15 @@
                 <!-- Table Tennis -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between">
                     <div>
-                        <div class="relative overflow-hidden rounded-xl mb-4 h-48 bg-slate-100 group cursor-pointer" onclick="openImageModal('pics/table tennis.jpg', 'Table Tennis Venue (Gymnasium)')">
-                            <img src="pics/table tennis.jpg" alt="Table Tennis Venue (Gymnasium)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
-                            <div class="absolute inset-0 bg-slate-900/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-                                <span class="bg-slate-900/75 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md">
+                        <div class="relative overflow-hidden rounded-xl mb-4 h-48 bg-slate-100 group cursor-pointer"
+                            onclick="openImageModal('pics/table tennis.jpg', 'Table Tennis Venue (Gymnasium)')">
+                            <img src="pics/table tennis.jpg" alt="Table Tennis Venue (Gymnasium)"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-slate-900/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                                <span
+                                    class="bg-slate-900/75 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md">
                                     🔍 Click to view full image
                                 </span>
                             </div>
@@ -460,15 +503,19 @@
             <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
                 <span>🤝</span> Partner &amp; External Badminton Club
             </h3>
-            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:border-indigo-200 transition">
+            <div
+                class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:border-indigo-200 transition">
                 <div class="space-y-1.5">
                     <div class="flex items-center gap-2">
-                        <span class="bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-0.5 rounded-lg border border-indigo-100">🏸 Badminton</span>
+                        <span
+                            class="bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-0.5 rounded-lg border border-indigo-100">🏸
+                            Badminton</span>
                         <span class="text-xs text-slate-400">External Club</span>
                     </div>
                     <h4 class="font-bold text-slate-900 text-base">Minnanoie Badminton Club</h4>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        An external badminton club active around Fujimino City. Please visit their official website for schedule and participation details.
+                        An external badminton club active around Fujimino City. Please visit their official website for
+                        schedule and participation details.
                     </p>
                 </div>
                 <a href="https://minnanoie.fujimino.space/" target="_blank" rel="noopener noreferrer"
@@ -484,7 +531,8 @@
     <div id="imageModal"
         class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden items-center justify-center p-4 z-50 transition-all duration-300"
         onclick="closeImageModal()">
-        <div class="relative max-w-5xl max-h-[90vh] flex flex-col items-center select-none" onclick="event.stopPropagation()">
+        <div class="relative max-w-5xl max-h-[90vh] flex flex-col items-center select-none"
+            onclick="event.stopPropagation()">
             <button onclick="closeImageModal()"
                 class="absolute -top-11 right-0 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded-full w-9 h-9 flex items-center justify-center text-lg font-bold backdrop-blur-sm transition">
                 ✕
@@ -550,8 +598,8 @@
     </div>
 
     <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-500">
-        <p class="mb-2">📧 Contact Email: <a href="mailto:info@fujimino.space"
-                class="text-indigo-600 hover:underline font-semibold">info@fujimino.space</a></p>
+        <p class="mb-2">📧 Contact Email: <a href="mailto:info@fujimino.fyi"
+                class="text-indigo-600 hover:underline font-semibold">info@fujimino.fyi</a></p>
         <p>&copy; 2026 Fujimino Shoshinkai All-Sports Club. All rights reserved.</p>
     </footer>
 
@@ -583,7 +631,7 @@
                 <p class="font-semibold text-slate-900 mb-1">"${title}"</p>
                 <div class="bg-indigo-50 border border-indigo-100 p-3 rounded-xl space-y-2">
                     <p class="text-xs text-indigo-700 font-semibold">Contact for participation & scheduling:</p>
-                    <p class="text-xs font-mono text-indigo-900 font-bold bg-white p-2 rounded border border-indigo-200">📧 info@fujimino.space</p>
+                    <p class="text-xs font-mono text-indigo-900 font-bold bg-white p-2 rounded border border-indigo-200">📧 info@fujimino.fyi</p>
                 </div>
                 <p class="text-xs text-slate-500 mt-3">※ Please email the above address with your Name, Preferred Sport, and Preferred Date/Time or any questions!</p>
             `;
@@ -595,10 +643,10 @@
         function handleJoinSubmit(e) {
             e.preventDefault();
             closeJoinModal();
-            alert("Thank you for registering! We will contact you via our club email (info@fujimino.space) once confirmed.");
+            alert("Thank you for registering! We will contact you via our club email (info@fujimino.fyi) once confirmed.");
         }
 
-        document.addEventListener('keydown', function(e) {
+        document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
                 closeImageModal();
                 if (typeof closeJoinModal === 'function') closeJoinModal();
@@ -617,8 +665,8 @@
             const maxWait = new Promise(resolve => setTimeout(resolve, 2500));
 
             const apiTasks = [];
-            if (window.groupNoticeReady) apiTasks.push(Promise.resolve(window.groupNoticeReady).catch(() => {}));
-            if (window.calendarReady) apiTasks.push(Promise.resolve(window.calendarReady).catch(() => {}));
+            if (window.groupNoticeReady) apiTasks.push(Promise.resolve(window.groupNoticeReady).catch(() => { }));
+            if (window.calendarReady) apiTasks.push(Promise.resolve(window.calendarReady).catch(() => { }));
 
             const apisDone = apiTasks.length > 0
                 ? Promise.race([Promise.all(apiTasks), maxWait])

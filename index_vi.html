@@ -52,7 +52,7 @@
       "name": "CLB Thể thao Tổng hợp Fujimino Shoshinkai",
       "description": "Câu lạc bộ thể thao dành cho người mới bắt đầu tại Fujimino, Saitama, tổ chức cầu lông, tennis và bóng bàn vào cuối tuần. Chào đón thành viên nước ngoài.",
       "url": "https://fujimino.space/index_vi.html",
-      "email": "info@fujimino.space",
+      "email": "info@fujimino.fyi",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Fujimino",
@@ -120,7 +120,10 @@
             color: #fff;
             font-weight: 700;
         }
-            html { scroll-behavior: smooth; }
+
+        html {
+            scroll-behavior: smooth;
+        }
 
         /* Initial Page Loader Animation */
         #page-loader {
@@ -135,11 +138,13 @@
             color: #ffffff;
             transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.45s ease;
         }
+
         #page-loader.is-hidden {
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
         }
+
         .loader-ring {
             width: 56px;
             height: 56px;
@@ -152,6 +157,7 @@
             justify-content: center;
             box-shadow: 0 0 24px rgba(52, 211, 153, 0.25);
         }
+
         .loader-bar-track {
             width: 180px;
             height: 4px;
@@ -160,6 +166,7 @@
             overflow: hidden;
             margin-top: 16px;
         }
+
         .loader-bar-fill {
             height: 100%;
             width: 0%;
@@ -167,13 +174,25 @@
             border-radius: 9999px;
             animation: loader-progress 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
+
         @keyframes loader-spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
+
         @keyframes loader-progress {
-            0% { width: 0%; }
-            60% { width: 78%; }
-            100% { width: 100%; }
+            0% {
+                width: 0%;
+            }
+
+            60% {
+                width: 78%;
+            }
+
+            100% {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -269,7 +288,8 @@
                     <div class="bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-100">
                         <div class="text-2xl mb-1">🏸</div>
                         <h4 class="font-bold text-indigo-900 text-sm">Cầu lông</h4>
-                        <p class="text-xs text-slate-600 mt-1">Tối thứ Bảy chủ yếu tại trường Oi! Cũng có thể tại Nhà thi đấu khác, 100¥/buổi.</p>
+                        <p class="text-xs text-slate-600 mt-1">Tối thứ Bảy chủ yếu tại trường Oi! Cũng có thể tại Nhà
+                            thi đấu khác, 100¥/buổi.</p>
                     </div>
                     <div class="bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-100">
                         <div class="text-2xl mb-1">🎾</div>
@@ -327,7 +347,8 @@
             <div class="flex items-start gap-4">
                 <span class="text-2xl">⚠️</span>
                 <div class="space-y-2">
-                    <h4 class="font-bold text-amber-900 text-base">Lưu ý quan trọng về trang phục &amp; điều kiện tham gia (Cầu lông &amp; Bóng bàn)
+                    <h4 class="font-bold text-amber-900 text-base">Lưu ý quan trọng về trang phục &amp; điều kiện tham
+                        gia (Cầu lông &amp; Bóng bàn)
                     </h4>
                     <p class="text-sm text-amber-800 leading-relaxed font-medium">
                         Người tham gia cầu lông và bóng bàn <strong>bắt buộc phải mang giày thể thao trong nhà
@@ -336,24 +357,30 @@
                         — bạn sẽ không được vào nếu không có giày trong nhà.
                     </p>
                     <p class="text-sm text-amber-800 leading-relaxed font-medium mt-1">
-                        🎓 <strong>Điều kiện tham gia cầu lông: Chỉ dành cho học sinh trung học phổ thông trở lên.</strong>
+                        🎓 <strong>Điều kiện tham gia cầu lông: Chỉ dành cho học sinh trung học phổ thông trở
+                            lên.</strong>
                         Học sinh trung học cơ sở và nhỏ hơn không được phép tham gia cầu lông.
                     </p>
                 </div>
             </div>
         </section>
 
-<section id="events" class="space-y-4">
+        <section id="events" class="space-y-4">
             <h3 class="text-xl font-bold text-slate-900">📅 Chi tiết các môn & Cách tham gia</h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
                 <!-- Badminton -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between">
                     <div>
-                        <div class="relative overflow-hidden rounded-xl mb-4 h-48 bg-slate-100 group cursor-pointer" onclick="openImageModal('pics/badminton.jpg', 'Sân cầu lông (Nhà thi đấu trường Oi)')">
-                            <img src="pics/badminton.jpg" alt="Sân cầu lông (Nhà thi đấu trường Oi)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
-                            <div class="absolute inset-0 bg-slate-900/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-                                <span class="bg-slate-900/75 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md">
+                        <div class="relative overflow-hidden rounded-xl mb-4 h-48 bg-slate-100 group cursor-pointer"
+                            onclick="openImageModal('pics/badminton.jpg', 'Sân cầu lông (Nhà thi đấu trường Oi)')">
+                            <img src="pics/badminton.jpg" alt="Sân cầu lông (Nhà thi đấu trường Oi)"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-slate-900/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                                <span
+                                    class="bg-slate-900/75 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md">
                                     🔍 Nhấn để xem ảnh gốc
                                 </span>
                             </div>
@@ -361,23 +388,29 @@
                         <span
                             class="bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-1 rounded-xl border border-indigo-100 inline-block mb-3">🏸
                             Cầu lông</span>
-                        <h4 class="font-bold text-slate-900 text-base mb-2">Buổi tập cầu lông (Chủ yếu tối thứ Bảy tại trường Oi)</h4>
+                        <h4 class="font-bold text-slate-900 text-base mb-2">Buổi tập cầu lông (Chủ yếu tối thứ Bảy tại
+                            trường Oi)</h4>
                         <div class="space-y-1.5 text-xs text-slate-600 mb-4">
                             <p>📍 <strong>Địa điểm chính:</strong> Nhà thi đấu trường tiểu học Oi (tối thứ Bảy)</p>
-                            <p>🏢 <strong>Địa điểm khác:</strong> Nhà thi đấu Tổng hợp / Nhà thi đấu Uenodai / Nhà thi đấu Komabayashi / Công viên Thể thao số 2 (thỉnh thoảng)</p>
+                            <p>🏢 <strong>Địa điểm khác:</strong> Nhà thi đấu Tổng hợp / Nhà thi đấu Uenodai / Nhà thi
+                                đấu Komabayashi / Công viên Thể thao số 2 (thỉnh thoảng)</p>
                             <p>📅 <strong>Thời gian:</strong> Mỗi thứ Bảy 18:00–20:00 (Cố định)</p>
                             <p>💰 <strong>Phí:</strong> 100¥ mỗi buổi</p>
                             <p>👥 <strong>Đặc điểm:</strong> Chào đón người mới · Nhiều thành viên nước ngoài</p>
                         </div>
                         <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl mb-4">
                             Buổi tập hàng tuần cơ bản diễn ra tại <strong>Nhà thi đấu trường tiểu học Oi</strong>!<br>
-                            Tùy theo lịch đặt sân, buổi tập thỉnh thoảng cũng có thể diễn ra tại <strong>Nhà thi đấu Tổng hợp, Nhà thi đấu Uenodai, Nhà thi đấu Komabayashi, hoặc Công viên Thể thao số 2</strong>. Không khí thân thiện, vui vẻ. Vui lòng email trước.<br>
+                            Tùy theo lịch đặt sân, buổi tập thỉnh thoảng cũng có thể diễn ra tại <strong>Nhà thi đấu
+                                Tổng hợp, Nhà thi đấu Uenodai, Nhà thi đấu Komabayashi, hoặc Công viên Thể thao số
+                                2</strong>. Không khí thân thiện, vui vẻ. Vui lòng email trước.<br>
                             <span class="text-amber-600 font-bold block mt-1">⚠️ Bắt buộc mang giày thể thao trong nhà
                                 sạch.</span>
-                            <span class="text-rose-600 font-bold block mt-1.5">※ Địa điểm hoặc buổi tập có thể thay đổi đột xuất. Người tham gia lần đầu vui lòng email xác nhận trước.</span>
+                            <span class="text-rose-600 font-bold block mt-1.5">※ Địa điểm hoặc buổi tập có thể thay đổi
+                                đột xuất. Người tham gia lần đầu vui lòng email xác nhận trước.</span>
                         </p>
                     </div>
-                    <button onclick="openContactModal('Cầu lông', 'Buổi tập cầu lông (Chủ yếu tối thứ Bảy tại trường Oi)')"
+                    <button
+                        onclick="openContactModal('Cầu lông', 'Buổi tập cầu lông (Chủ yếu tối thứ Bảy tại trường Oi)')"
                         class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-xl text-xs transition">
                         Email hỏi thăm & đăng ký tham gia
                     </button>
@@ -386,10 +419,15 @@
                 <!-- Tennis -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between">
                     <div>
-                        <div class="relative overflow-hidden rounded-xl mb-4 h-48 bg-slate-100 group cursor-pointer" onclick="openImageModal('pics/tennis.jpg', 'Sân tennis (Công viên Thể thao)')">
-                            <img src="pics/tennis.jpg" alt="Sân tennis (Công viên Thể thao)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
-                            <div class="absolute inset-0 bg-slate-900/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-                                <span class="bg-slate-900/75 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md">
+                        <div class="relative overflow-hidden rounded-xl mb-4 h-48 bg-slate-100 group cursor-pointer"
+                            onclick="openImageModal('pics/tennis.jpg', 'Sân tennis (Công viên Thể thao)')">
+                            <img src="pics/tennis.jpg" alt="Sân tennis (Công viên Thể thao)"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-slate-900/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                                <span
+                                    class="bg-slate-900/75 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md">
                                     🔍 Nhấn để xem ảnh gốc
                                 </span>
                             </div>
@@ -423,10 +461,15 @@
                 <!-- Table Tennis -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between">
                     <div>
-                        <div class="relative overflow-hidden rounded-xl mb-4 h-48 bg-slate-100 group cursor-pointer" onclick="openImageModal('pics/table tennis.jpg', 'Sân bóng bàn (Nhà thi đấu)')">
-                            <img src="pics/table tennis.jpg" alt="Sân bóng bàn (Nhà thi đấu)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
-                            <div class="absolute inset-0 bg-slate-900/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-                                <span class="bg-slate-900/75 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md">
+                        <div class="relative overflow-hidden rounded-xl mb-4 h-48 bg-slate-100 group cursor-pointer"
+                            onclick="openImageModal('pics/table tennis.jpg', 'Sân bóng bàn (Nhà thi đấu)')">
+                            <img src="pics/table tennis.jpg" alt="Sân bóng bàn (Nhà thi đấu)"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-slate-900/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                                <span
+                                    class="bg-slate-900/75 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md">
                                     🔍 Nhấn để xem ảnh gốc
                                 </span>
                             </div>
@@ -465,15 +508,19 @@
             <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
                 <span>🤝</span> CLB Cầu lông Liên kết &amp; Bên ngoài
             </h3>
-            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:border-indigo-200 transition">
+            <div
+                class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:border-indigo-200 transition">
                 <div class="space-y-1.5">
                     <div class="flex items-center gap-2">
-                        <span class="bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-0.5 rounded-lg border border-indigo-100">🏸 Cầu lông</span>
+                        <span
+                            class="bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-0.5 rounded-lg border border-indigo-100">🏸
+                            Cầu lông</span>
                         <span class="text-xs text-slate-400">CLB Bên ngoài</span>
                     </div>
                     <h4 class="font-bold text-slate-900 text-base">CLB Cầu lông Minnanoie</h4>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        Câu lạc bộ cầu lông liên kết hoạt động quanh khu vực thành phố Fujimino. Vui lòng truy cập trang web bên ngoài để xem lịch và thông tin chi tiết.
+                        Câu lạc bộ cầu lông liên kết hoạt động quanh khu vực thành phố Fujimino. Vui lòng truy cập trang
+                        web bên ngoài để xem lịch và thông tin chi tiết.
                     </p>
                 </div>
                 <a href="https://minnanoie.fujimino.space/" target="_blank" rel="noopener noreferrer"
@@ -489,7 +536,8 @@
     <div id="imageModal"
         class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden items-center justify-center p-4 z-50 transition-all duration-300"
         onclick="closeImageModal()">
-        <div class="relative max-w-5xl max-h-[90vh] flex flex-col items-center select-none" onclick="event.stopPropagation()">
+        <div class="relative max-w-5xl max-h-[90vh] flex flex-col items-center select-none"
+            onclick="event.stopPropagation()">
             <button onclick="closeImageModal()"
                 class="absolute -top-11 right-0 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded-full w-9 h-9 flex items-center justify-center text-lg font-bold backdrop-blur-sm transition">
                 ✕
@@ -556,8 +604,8 @@
 
     <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-500">
         <p>&copy; 2026 CLB Thể thao Tổng hợp Fujimino Shoshinkai. All rights reserved.</p>
-        <p class="mb-2">📧 email: <a href="mailto:info@fujimino.space"
-                class="text-indigo-600 hover:underline font-semibold">info@fujimino.space</a></p>
+        <p class="mb-2">📧 email: <a href="mailto:info@fujimino.fyi"
+                class="text-indigo-600 hover:underline font-semibold">info@fujimino.fyi</a></p>
     </footer>
 
     <script src="group-notice.js"></script>
@@ -588,7 +636,7 @@
                 <p class="font-semibold text-slate-900 mb-1">「${title}」</p>
                 <div class="bg-indigo-50 border border-indigo-100 p-3 rounded-xl space-y-2">
                     <p class="text-xs text-indigo-700 font-semibold">Liên hệ để tham gia & sắp xếp lịch:</p>
-                    <p class="text-xs font-mono text-indigo-900 font-bold bg-white p-2 rounded border border-indigo-200">📧 info@fujimino.space</p>
+                    <p class="text-xs font-mono text-indigo-900 font-bold bg-white p-2 rounded border border-indigo-200">📧 info@fujimino.fyi</p>
                 </div>
                 <p class="text-xs text-slate-500 mt-3">※ Vui lòng gửi email đến địa chỉ trên với thông tin: Họ tên, Môn thể thao muốn chơi, Thời gian mong muốn hoặc câu hỏi!</p>
             `;
@@ -600,10 +648,10 @@
         function handleJoinSubmit(e) {
             e.preventDefault();
             closeJoinModal();
-            alert("Cảm ơn bạn đã đăng ký! Chúng tôi sẽ liên hệ lại qua email đại diện của câu lạc bộ (info@fujimino.space) sau khi xác nhận.");
+            alert("Cảm ơn bạn đã đăng ký! Chúng tôi sẽ liên hệ lại qua email đại diện của câu lạc bộ (info@fujimino.fyi) sau khi xác nhận.");
         }
 
-        document.addEventListener('keydown', function(e) {
+        document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
                 closeImageModal();
                 if (typeof closeJoinModal === 'function') closeJoinModal();
@@ -622,8 +670,8 @@
             const maxWait = new Promise(resolve => setTimeout(resolve, 2500));
 
             const apiTasks = [];
-            if (window.groupNoticeReady) apiTasks.push(Promise.resolve(window.groupNoticeReady).catch(() => {}));
-            if (window.calendarReady) apiTasks.push(Promise.resolve(window.calendarReady).catch(() => {}));
+            if (window.groupNoticeReady) apiTasks.push(Promise.resolve(window.groupNoticeReady).catch(() => { }));
+            if (window.calendarReady) apiTasks.push(Promise.resolve(window.calendarReady).catch(() => { }));
 
             const apisDone = apiTasks.length > 0
                 ? Promise.race([Promise.all(apiTasks), maxWait])

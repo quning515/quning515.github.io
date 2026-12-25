@@ -48,7 +48,7 @@
       "name": "富士见野综合体育俱乐部",
       "description": "埼玉县富士见野市周末举办羽毛球、网球、乒乓球活动的初学者体育俱乐部。欢迎外籍人士。",
       "url": "https://fujimino.space/index_zh.html",
-      "email": "info@fujimino.space",
+      "email": "info@fujimino.fyi",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "富士见野市",
@@ -133,11 +133,13 @@
             color: #ffffff;
             transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.45s ease;
         }
+
         #page-loader.is-hidden {
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
         }
+
         .loader-ring {
             width: 56px;
             height: 56px;
@@ -150,6 +152,7 @@
             justify-content: center;
             box-shadow: 0 0 24px rgba(52, 211, 153, 0.25);
         }
+
         .loader-bar-track {
             width: 180px;
             height: 4px;
@@ -158,6 +161,7 @@
             overflow: hidden;
             margin-top: 16px;
         }
+
         .loader-bar-fill {
             height: 100%;
             width: 0%;
@@ -165,13 +169,25 @@
             border-radius: 9999px;
             animation: loader-progress 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
+
         @keyframes loader-spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
+
         @keyframes loader-progress {
-            0% { width: 0%; }
-            60% { width: 78%; }
-            100% { width: 100%; }
+            0% {
+                width: 0%;
+            }
+
+            60% {
+                width: 78%;
+            }
+
+            100% {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -462,10 +478,13 @@
             <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
                 <span>🤝</span> 关联・外部羽毛球俱乐部
             </h3>
-            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:border-indigo-200 transition">
+            <div
+                class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:border-indigo-200 transition">
                 <div class="space-y-1.5">
                     <div class="flex items-center gap-2">
-                        <span class="bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-0.5 rounded-lg border border-indigo-100">🏸 羽毛球</span>
+                        <span
+                            class="bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-0.5 rounded-lg border border-indigo-100">🏸
+                            羽毛球</span>
                         <span class="text-xs text-slate-400">外部俱乐部</span>
                     </div>
                     <h4 class="font-bold text-slate-900 text-base">みんなのいえ 羽毛球俱乐部（Minnanoie）</h4>
@@ -479,6 +498,28 @@
                 </a>
             </div>
         </section>
+
+        <section id="group-documents" class="space-y-4" hidden>
+            <div>
+                <h3 class="text-xl font-bold text-slate-900">📄 俱乐部共享资料</h3>
+                <p class="text-sm text-slate-600 mt-1">可以下载和预览俱乐部共享的资料。</p>
+            </div>
+            <div id="group-documents-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
+
+        <dialog id="document-preview-modal"
+            class="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-5xl rounded-2xl p-0 shadow-2xl backdrop:bg-slate-950/70"
+            aria-labelledby="document-preview-title">
+            <div class="flex max-h-[90vh] flex-col bg-white">
+                <div class="flex items-center justify-between gap-4 border-b border-slate-200 px-5 py-4">
+                    <h2 id="document-preview-title" class="min-w-0 truncate text-lg font-bold text-slate-900">资料预览</h2>
+                    <button id="document-preview-close" type="button"
+                        class="shrink-0 rounded-lg bg-slate-100 px-3 py-2 text-sm font-bold text-slate-700 hover:bg-slate-200"
+                        aria-label="关闭预览">关闭</button>
+                </div>
+                <div id="document-preview-content" class="min-h-40 overflow-auto p-4"></div>
+            </div>
+        </dialog>
 
     </main>
 
@@ -553,8 +594,8 @@
     </div>
 
     <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-500">
-        <p class="mb-2">📧 联系邮箱: <a href="mailto:info@fujimino.space"
-                class="text-indigo-600 hover:underline font-semibold">info@fujimino.space</a></p>
+        <p class="mb-2">📧 联系邮箱: <a href="mailto:info@fujimino.fyi"
+                class="text-indigo-600 hover:underline font-semibold">info@fujimino.fyi</a></p>
         <p>&copy; 2026 富士见野综合体育俱乐部. All rights reserved.</p>
     </footer>
 
@@ -586,7 +627,7 @@
                 <p class="font-semibold text-slate-900 mb-1">「${title}」</p>
                 <div class="bg-indigo-50 border border-indigo-100 p-3 rounded-xl space-y-2">
                     <p class="text-xs text-indigo-700 font-semibold">参加・时间协商联系方式：</p>
-                    <p class="text-xs font-mono text-indigo-900 font-bold bg-white p-2 rounded border border-indigo-200">📧 info@fujimino.space</p>
+                    <p class="text-xs font-mono text-indigo-900 font-bold bg-white p-2 rounded border border-indigo-200">📧 info@fujimino.fyi</p>
                 </div>
                 <p class="text-xs text-slate-500 mt-3">※ 请发邮件至上述地址，说明您的「姓名」「希望参加的运动」「希望的时间或问题」！</p>
             `;
@@ -595,10 +636,188 @@
         }
         function closeContactModal() { document.getElementById('contactModal').classList.remove('flex'); document.getElementById('contactModal').classList.add('hidden'); }
 
+        let documentPreviewController = null;
+        let documentPreviewUrl = null;
+        const documentPreviewModal = document.getElementById('document-preview-modal');
+        const documentPreviewContent = document.getElementById('document-preview-content');
+        const documentPreviewTitle = document.getElementById('document-preview-title');
+
+        function closeDocumentPreview() {
+            if (documentPreviewModal.open) documentPreviewModal.close();
+        }
+
+        document.getElementById('document-preview-close').addEventListener('click', closeDocumentPreview);
+        documentPreviewModal.addEventListener('click', event => {
+            if (event.target === documentPreviewModal) closeDocumentPreview();
+        });
+        documentPreviewModal.addEventListener('close', () => {
+            if (documentPreviewController) documentPreviewController.abort();
+            documentPreviewController = null;
+            if (documentPreviewUrl) URL.revokeObjectURL(documentPreviewUrl);
+            documentPreviewUrl = null;
+            documentPreviewContent.replaceChildren();
+        });
+
+        async function previewDocument(url, fileName) {
+            documentPreviewTitle.textContent = fileName;
+            documentPreviewContent.textContent = '正在加载预览...';
+            documentPreviewModal.showModal();
+            documentPreviewController = new AbortController();
+
+            try {
+                const response = await fetch(url, { signal: documentPreviewController.signal });
+                if (!response.ok) {
+                    throw new Error(`资料获取失败 (HTTP ${response.status})`);
+                }
+
+                const blob = await response.blob();
+                if (!documentPreviewModal.open) return;
+
+                const responseType = (response.headers.get('content-type') || blob.type).split(';')[0].trim().toLowerCase();
+                const extension = fileName.split('.').pop().toLowerCase();
+                const extensionTypes = {
+                    pdf: 'application/pdf',
+                    jpg: 'image/jpeg',
+                    jpeg: 'image/jpeg',
+                    png: 'image/png',
+                    gif: 'image/gif',
+                    webp: 'image/webp',
+                    txt: 'text/plain',
+                    csv: 'text/csv'
+                };
+                const contentType = ['', 'application/octet-stream', 'binary/octet-stream'].includes(responseType)
+                    ? extensionTypes[extension] || responseType
+                    : responseType;
+                const previewBlob = blob.type === contentType ? blob : blob.slice(0, blob.size, contentType);
+                let previewUrl = null;
+                let preview;
+
+                if (contentType === 'application/pdf') {
+                    previewUrl = URL.createObjectURL(previewBlob);
+                    preview = document.createElement('iframe');
+                    preview.src = previewUrl;
+                    preview.title = fileName;
+                    preview.className = 'h-[75vh] w-full border-0';
+                } else if (['image/jpeg', 'image/png', 'image/gif', 'image/webp'].includes(contentType)) {
+                    previewUrl = URL.createObjectURL(previewBlob);
+                    preview = document.createElement('img');
+                    preview.src = previewUrl;
+                    preview.alt = fileName;
+                    preview.className = 'mx-auto max-h-[75vh] max-w-full object-contain';
+                } else if (contentType === 'text/plain' || contentType === 'text/csv') {
+                    if (blob.size > 2 * 1024 * 1024) {
+                        documentPreviewContent.textContent = '此文件过大，无法预览，请下载后查看。';
+                        return;
+                    }
+                    preview = document.createElement('pre');
+                    preview.textContent = await blob.text();
+                    if (!documentPreviewModal.open) return;
+                    preview.className = 'max-h-[75vh] overflow-auto whitespace-pre-wrap break-words text-sm text-slate-800';
+                } else {
+                    documentPreviewContent.textContent = '此文件格式暂不支持预览，请下载后查看。';
+                    return;
+                }
+
+                documentPreviewUrl = previewUrl;
+                documentPreviewContent.replaceChildren(preview);
+            } catch (error) {
+                if (error.name === 'AbortError') return;
+                console.error('资料预览加载失败:', error);
+                documentPreviewContent.textContent = '无法加载预览，请下载后查看。';
+            }
+        }
+
+        (async function loadGroupDocuments() {
+            const apiBase = 'https://fujimirv.jptungri.shop';
+            const groupId = 38;
+            const section = document.getElementById('group-documents');
+            const list = document.getElementById('group-documents-list');
+
+            function getText(value) {
+                return typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '';
+            }
+
+            try {
+                const response = await fetch(`${apiBase}/api/public/group-activities/${groupId}/documents`, {
+                    headers: { Accept: 'application/json' }
+                });
+                if (response.status === 404) return;
+                if (!response.ok) {
+                    throw new Error(`资料列表获取失败 (HTTP ${response.status})`);
+                }
+
+                const payload = await response.json();
+                const documents = Array.isArray(payload) ? payload : payload && payload.documents;
+                if (!Array.isArray(documents)) {
+                    throw new Error('资料 API 响应格式不正确');
+                }
+
+                const validDocuments = documents.filter(file => {
+                    if (!file || typeof file !== 'object' || Array.isArray(file)) return false;
+                    const id = getText(file.id !== undefined ? file.id : file.documentId);
+                    return Boolean(id);
+                });
+                if (validDocuments.length === 0) return;
+
+                validDocuments.forEach(file => {
+                    const id = getText(file.id !== undefined ? file.id : file.documentId);
+                    const fileName = getText(file.fileName || file.originalName || file.displayName || file.name || file.title) || '共享资料';
+                    const documentTitle = getText(file.title) || fileName;
+                    const documentDescription = getText(file.description);
+                    const item = document.createElement('article');
+                    item.className = 'flex items-center justify-between gap-4 rounded-xl border border-slate-100 bg-white p-4 shadow-sm';
+
+                    const content = document.createElement('div');
+                    content.className = 'min-w-0';
+
+                    const title = document.createElement('p');
+                    title.className = 'break-words text-sm font-semibold text-slate-900';
+                    title.textContent = documentTitle;
+
+                    const name = document.createElement('p');
+                    name.className = 'mt-1 break-words text-xs font-medium text-slate-600';
+                    name.textContent = `📎 ${fileName}`;
+
+                    content.append(title);
+                    if (documentDescription) {
+                        const description = document.createElement('p');
+                        description.className = 'mt-1 whitespace-pre-wrap break-words text-xs leading-5 text-slate-500';
+                        description.textContent = documentDescription;
+                        content.append(description);
+                    }
+                    content.append(name);
+
+                    const download = document.createElement('a');
+                    download.href = `${apiBase}/api/public/group-activities/${groupId}/documents/${encodeURIComponent(id)}/file`;
+                    download.className = 'shrink-0 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-indigo-700';
+                    download.textContent = '下载';
+                    download.setAttribute('aria-label', `下载 ${fileName}`);
+
+                    const actions = document.createElement('div');
+                    actions.className = 'flex shrink-0 gap-2';
+
+                    const preview = document.createElement('button');
+                    preview.type = 'button';
+                    preview.className = 'rounded-lg bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-200';
+                    preview.textContent = '预览';
+                    preview.setAttribute('aria-label', `预览 ${fileName}`);
+                    preview.addEventListener('click', () => previewDocument(download.href, fileName));
+
+                    actions.append(preview, download);
+                    item.append(content, actions);
+                    list.appendChild(item);
+                });
+
+                section.hidden = false;
+            } catch (error) {
+                console.error('俱乐部共享资料加载失败:', error);
+            }
+        })();
+
         function handleJoinSubmit(e) {
             e.preventDefault();
             closeJoinModal();
-            alert("感谢您的注册！确认后，我们将通过代表邮箱（info@fujimino.space）与您联系。");
+            alert("感谢您的注册！确认后，我们将通过代表邮箱（info@fujimino.fyi）与您联系。");
         }
 
         document.addEventListener('keydown', function (e) {
@@ -606,6 +825,7 @@
                 closeImageModal();
                 if (typeof closeJoinModal === 'function') closeJoinModal();
                 if (typeof closeContactModal === 'function') closeContactModal();
+                if (typeof closeDocumentPreview === 'function') closeDocumentPreview();
             }
         });
     </script>
@@ -620,8 +840,8 @@
             const maxWait = new Promise(resolve => setTimeout(resolve, 2500));
 
             const apiTasks = [];
-            if (window.groupNoticeReady) apiTasks.push(Promise.resolve(window.groupNoticeReady).catch(() => {}));
-            if (window.calendarReady) apiTasks.push(Promise.resolve(window.calendarReady).catch(() => {}));
+            if (window.groupNoticeReady) apiTasks.push(Promise.resolve(window.groupNoticeReady).catch(() => { }));
+            if (window.calendarReady) apiTasks.push(Promise.resolve(window.calendarReady).catch(() => { }));
 
             const apisDone = apiTasks.length > 0
                 ? Promise.race([Promise.all(apiTasks), maxWait])

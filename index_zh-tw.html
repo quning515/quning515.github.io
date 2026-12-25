@@ -48,7 +48,7 @@
       "name": "富士見野初心會綜合體育俱樂部",
       "description": "埼玉縣富士見野市週末舉辦羽毛球、網球、乒乓球活動的初學者體育俱樂部。歡迎外籍人士。",
       "url": "https://fujimino.space/index_zh-tw.html",
-      "email": "info@fujimino.space",
+      "email": "info@fujimino.fyi",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "富士見野市",
@@ -115,7 +115,10 @@
             color: #fff;
             font-weight: 700;
         }
-            html { scroll-behavior: smooth; }
+
+        html {
+            scroll-behavior: smooth;
+        }
 
         /* Initial Page Loader Animation */
         #page-loader {
@@ -130,11 +133,13 @@
             color: #ffffff;
             transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.45s ease;
         }
+
         #page-loader.is-hidden {
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
         }
+
         .loader-ring {
             width: 56px;
             height: 56px;
@@ -147,6 +152,7 @@
             justify-content: center;
             box-shadow: 0 0 24px rgba(52, 211, 153, 0.25);
         }
+
         .loader-bar-track {
             width: 180px;
             height: 4px;
@@ -155,6 +161,7 @@
             overflow: hidden;
             margin-top: 16px;
         }
+
         .loader-bar-fill {
             height: 100%;
             width: 0%;
@@ -162,13 +169,25 @@
             border-radius: 9999px;
             animation: loader-progress 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
+
         @keyframes loader-spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
+
         @keyframes loader-progress {
-            0% { width: 0%; }
-            60% { width: 78%; }
-            100% { width: 100%; }
+            0% {
+                width: 0%;
+            }
+
+            60% {
+                width: 78%;
+            }
+
+            100% {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -330,17 +349,22 @@
             </div>
         </section>
 
-<section id="events" class="space-y-4">
+        <section id="events" class="space-y-4">
             <h3 class="text-xl font-bold text-slate-900">📅 各運動詳情與參加方式</h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
                 <!-- Badminton -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between">
                     <div>
-                        <div class="relative overflow-hidden rounded-xl mb-4 h-48 bg-slate-100 group cursor-pointer" onclick="openImageModal('pics/badminton.jpg', '羽毛球場地（大井小學校體育館）')">
-                            <img src="pics/badminton.jpg" alt="羽毛球場地（大井小學校體育館）" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
-                            <div class="absolute inset-0 bg-slate-900/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-                                <span class="bg-slate-900/75 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md">
+                        <div class="relative overflow-hidden rounded-xl mb-4 h-48 bg-slate-100 group cursor-pointer"
+                            onclick="openImageModal('pics/badminton.jpg', '羽毛球場地（大井小學校體育館）')">
+                            <img src="pics/badminton.jpg" alt="羽毛球場地（大井小學校體育館）"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-slate-900/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                                <span
+                                    class="bg-slate-900/75 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md">
                                     🔍 點擊查看原圖
                                 </span>
                             </div>
@@ -360,7 +384,8 @@
                             每週練習基本是在<strong>大井小學校體育館</strong>！<br>
                             根據預約安排，有時也會在<strong>綜合體育館、上野台體育館、駒林體育館、第2運動公園</strong>等場地進行活動。以溫馨的氛圍享受基礎練習與比賽。請提前發郵件聯繫。<br>
                             <span class="text-amber-600 font-bold block mt-1">⚠️ 請務必攜帶室內運動鞋。</span>
-                            <span class="text-rose-600 font-bold block mt-1.5">※場地及活動時間可能因預約情況調整或臨時取消。初次參加請務必提前發郵件確認當天的具體場地，以免白跑一趟。</span>
+                            <span
+                                class="text-rose-600 font-bold block mt-1.5">※場地及活動時間可能因預約情況調整或臨時取消。初次參加請務必提前發郵件確認當天的具體場地，以免白跑一趟。</span>
                         </p>
                     </div>
                     <button onclick="openContactModal('羽毛球聯繫窗口', '羽毛球練習會（以大井小學校 週六晚為主）')"
@@ -372,10 +397,15 @@
                 <!-- Tennis -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between">
                     <div>
-                        <div class="relative overflow-hidden rounded-xl mb-4 h-48 bg-slate-100 group cursor-pointer" onclick="openImageModal('pics/tennis.jpg', '網球場地（運動公園網球場）')">
-                            <img src="pics/tennis.jpg" alt="網球場地（運動公園網球場）" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
-                            <div class="absolute inset-0 bg-slate-900/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-                                <span class="bg-slate-900/75 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md">
+                        <div class="relative overflow-hidden rounded-xl mb-4 h-48 bg-slate-100 group cursor-pointer"
+                            onclick="openImageModal('pics/tennis.jpg', '網球場地（運動公園網球場）')">
+                            <img src="pics/tennis.jpg" alt="網球場地（運動公園網球場）"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-slate-900/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                                <span
+                                    class="bg-slate-900/75 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md">
                                     🔍 點擊查看原圖
                                 </span>
                             </div>
@@ -404,10 +434,15 @@
                 <!-- Table Tennis -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between">
                     <div>
-                        <div class="relative overflow-hidden rounded-xl mb-4 h-48 bg-slate-100 group cursor-pointer" onclick="openImageModal('pics/table tennis.jpg', '乒乓球場地（體育館）')">
-                            <img src="pics/table tennis.jpg" alt="乒乓球場地（體育館）" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
-                            <div class="absolute inset-0 bg-slate-900/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-                                <span class="bg-slate-900/75 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md">
+                        <div class="relative overflow-hidden rounded-xl mb-4 h-48 bg-slate-100 group cursor-pointer"
+                            onclick="openImageModal('pics/table tennis.jpg', '乒乓球場地（體育館）')">
+                            <img src="pics/table tennis.jpg" alt="乒乓球場地（體育館）"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                loading="lazy">
+                            <div
+                                class="absolute inset-0 bg-slate-900/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                                <span
+                                    class="bg-slate-900/75 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md">
                                     🔍 點擊查看原圖
                                 </span>
                             </div>
@@ -442,10 +477,13 @@
             <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
                 <span>🤝</span> 關聯・外部羽毛球俱樂部
             </h3>
-            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:border-indigo-200 transition">
+            <div
+                class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:border-indigo-200 transition">
                 <div class="space-y-1.5">
                     <div class="flex items-center gap-2">
-                        <span class="bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-0.5 rounded-lg border border-indigo-100">🏸 羽毛球</span>
+                        <span
+                            class="bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-0.5 rounded-lg border border-indigo-100">🏸
+                            羽毛球</span>
                         <span class="text-xs text-slate-400">外部俱樂部</span>
                     </div>
                     <h4 class="font-bold text-slate-900 text-base">みんなのいえ 羽毛球俱樂部（Minnanoie）</h4>
@@ -466,7 +504,8 @@
     <div id="imageModal"
         class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden items-center justify-center p-4 z-50 transition-all duration-300"
         onclick="closeImageModal()">
-        <div class="relative max-w-5xl max-h-[90vh] flex flex-col items-center select-none" onclick="event.stopPropagation()">
+        <div class="relative max-w-5xl max-h-[90vh] flex flex-col items-center select-none"
+            onclick="event.stopPropagation()">
             <button onclick="closeImageModal()"
                 class="absolute -top-11 right-0 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded-full w-9 h-9 flex items-center justify-center text-lg font-bold backdrop-blur-sm transition">
                 ✕
@@ -533,8 +572,8 @@
 
     <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-500">
         <p>&copy; 2026 富士見野初心會綜合體育俱樂部. All rights reserved.</p>
-        <p class="mb-2">📧 email: <a href="mailto:info@fujimino.space"
-                class="text-indigo-600 hover:underline font-semibold">info@fujimino.space</a></p>
+        <p class="mb-2">📧 email: <a href="mailto:info@fujimino.fyi"
+                class="text-indigo-600 hover:underline font-semibold">info@fujimino.fyi</a></p>
     </footer>
 
     <script src="group-notice.js"></script>
@@ -565,7 +604,7 @@
                 <p class="font-semibold text-slate-900 mb-1">「${title}」</p>
                 <div class="bg-indigo-50 border border-indigo-100 p-3 rounded-xl space-y-2">
                     <p class="text-xs text-indigo-700 font-semibold">參加・時間協商聯繫方式：</p>
-                    <p class="text-xs font-mono text-indigo-900 font-bold bg-white p-2 rounded border border-indigo-200">📧 info@fujimino.space</p>
+                    <p class="text-xs font-mono text-indigo-900 font-bold bg-white p-2 rounded border border-indigo-200">📧 info@fujimino.fyi</p>
                 </div>
                 <p class="text-xs text-slate-500 mt-3">※ 請發郵件至上述地址，說明您的「姓名」「希望參加的運動」「希望的時間或問題」！</p>
             `;
@@ -577,10 +616,10 @@
         function handleJoinSubmit(e) {
             e.preventDefault();
             closeJoinModal();
-            alert("感謝您的註冊！確認後，我們將透過代表郵箱（info@fujimino.space）與您聯繫。");
+            alert("感謝您的註冊！確認後，我們將透過代表郵箱（info@fujimino.fyi）與您聯繫。");
         }
 
-        document.addEventListener('keydown', function(e) {
+        document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
                 closeImageModal();
                 if (typeof closeJoinModal === 'function') closeJoinModal();
@@ -599,8 +638,8 @@
             const maxWait = new Promise(resolve => setTimeout(resolve, 2500));
 
             const apiTasks = [];
-            if (window.groupNoticeReady) apiTasks.push(Promise.resolve(window.groupNoticeReady).catch(() => {}));
-            if (window.calendarReady) apiTasks.push(Promise.resolve(window.calendarReady).catch(() => {}));
+            if (window.groupNoticeReady) apiTasks.push(Promise.resolve(window.groupNoticeReady).catch(() => { }));
+            if (window.calendarReady) apiTasks.push(Promise.resolve(window.calendarReady).catch(() => { }));
 
             const apisDone = apiTasks.length > 0
                 ? Promise.race([Promise.all(apiTasks), maxWait])
