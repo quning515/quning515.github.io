@@ -9,7 +9,7 @@
 - **開催曜日**: 週末限定（土曜日・日曜日）
 - **公式Webサイト**: https://fujimino.space/
 - **問い合わせメール**: info@fujimino.fyi
-- **オンライン予約システム**: https://fujimirv.jptungri.shop/group-activity-booking_ja.html?activityId=38
+- **オンライン予約システム**: https://rv.fujimino.fyi/group-activity-booking_ja.html?activityId=38
 
 ## 開催競技一覧（3大スポーツ）
 

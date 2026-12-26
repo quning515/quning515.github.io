@@ -4,7 +4,7 @@
  * 包含智能 Fallback: /api/group-activities/{id}/booking-data
  */
 (function () {
-    const API_BASE = 'https://fujimirv.jptungri.shop';
+    const API_BASE = 'https://rv.fujimino.fyi';
     const ACTIVITY_ID = 38;
     let _autoAdvanceCount = 0;  // 自动跳月计数器（防无限循环）
     let _resolveCalendarReady;

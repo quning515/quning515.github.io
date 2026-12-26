@@ -1,5 +1,5 @@
 (function () {
-    const API_BASE = 'https://fujimirv.jptungri.shop';
+    const API_BASE = 'https://rv.fujimino.fyi';
     const GROUP_ID = 38;
     const LABELS = {
         ja: 'お知らせ',
